@@ -32,9 +32,11 @@ console.log("--- Atividade 1: Desconto Progressivo ---");
 const valorCompra = 250.00;
 let porcentagemDesconto = 0;
 
-if (valorCompra > 100.01 || valorCompra < 300.00){
+if (valorCompra < 100.00){
+    porcentagemDesconto = 0
+} else if (valorCompra > 100.01 || valorCompra < 300.00){
     porcentagemDesconto = 0.10;
-} else if (valorCompra > 300.00){
+} else {
     porcentagemDesconto = 0.15;
 }
 
@@ -70,14 +72,21 @@ console.log("--- Atividade 2: Validador de Acesso ---");
 const usuarioLogado = true;
 const idadeUsuario = 20;
 const perfilUsuario = "ADMIN";
-const temPermissao = ""
- if (perfilUsuario = "ADMIN"){
-    temPermissao = true
- } else {
-    temPermissao = false
- }
 
- if
+const temPermissao = perfilUsuario === "ADMIN" || perfilUsuario === "GERENTE";
+
+if (usuarioLogado === true && idadeUsuario >= 18 && temPermissao) {
+  console.log("🔓 Acesso Autorizado ao Painel Administrativo!");
+} else {
+  console.log("🔒 Acesso Negado: Credenciais ou idade insuficientes.");
+}
+
+const tokenDigitado = "123";
+const tokenValido = 123;
+
+let testeToken = tokenDigitado === tokenValido;
+
+console.log(`O token digitado é válido? ${testeToken}`);
 
 
 
@@ -103,12 +112,23 @@ console.log("--- Atividade 3: Rastreamento com Switch ---");
 
 // TODO: Escreva seu código da Atividade 3 abaixo:
 
-const statusPedido = "PAGO"
+const statusPedido = "ENVIADO";
 
-switch statusPedido {
+switch (statusPedido) {
     case "CRIADO":
     console.log("📝 Pedido recebido! Aguardando confirmação de pagamento.")
-    break
+    break;
+    case "PAGO":
+    console.log("💳 Pagamento confirmado! Produto sendo embalado.")
+    break;
+    case "ENVIADO":
+    console.log("🚚 Pedido em transporte! A caminho do seu endereço.")
+    break;
+    case "ENTREGUE":
+    console.log("📦 Pedido entregue com sucesso! Aproveite sua compra.")
+    break;
+    default:
+    console.log("Status de pedido desconhecido.");
 }
 
 
@@ -136,8 +156,12 @@ console.log("--- Atividade 4: Operador Ternário & Módulo ---");
 
 // TODO: Escreva seu código da Atividade 4 abaixo:
 
+const numero = 18;
+const tipoNumero = numero % 2 === 0 ? "PAR" : "ÍMPAR"; console.log(`O número ${numero} é considerado ${tipoNumero}.`)
+
+const quantidadeEstoque = 0
+let avisoEstoque = quantidadeEstoque > 0 ? "✅ Em Estoque" : "❌ Esgotado"; console.log(`Disponibilidade do Produto: ${avisoEstoque}`)
 
 
 
-
-console.log("=== FIM DA ATIVIDADE 20 ===");
+console.log("=== FIM DA ATIVIDADE 20 ==="); 
